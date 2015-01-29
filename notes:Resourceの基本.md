@@ -64,7 +64,7 @@ class View extends ResourceObject
     public function onGet($topicId=null)
     {
         if (! $id) {    // list
-            $this->page = $this->resource->get->uri('app://self/topic');
+            $this->page = $this->resource->get->uri('app://self/topic/collection');
         }
         else {  // detail
             $this->page = $this->resource->get->uri('app://self/topic')->withQuery(['toicId'=>$topicId]);
