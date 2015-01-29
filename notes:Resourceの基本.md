@@ -74,6 +74,8 @@ class View extends ResourceObject
 }
 ````
 
+`app://self/topic` や `app://self/topic/collection` で指定されているのが App リソースです。このようにリソースには URI が割り当てられています。
+
 場合によっては、Page リソースの中で複数の App リソースを呼び出すこともあるでしょう。
 
 このように、BEAR.Sunday で作られたサイトにリクエストがあると、
