@@ -14,7 +14,7 @@ class Topic extends ResourceObject
 {
   public function onGet($topicId)
   {
-    $this->topic = $this->db->fetchOne($topicId);
+    $this->topic = $this->db->findOne($topicId);
     return $this;
   }
 }
