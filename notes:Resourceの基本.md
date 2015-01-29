@@ -48,3 +48,38 @@ class Topic extends ResourceObject
 ````
 
 とてもわかり易いですね。現実には、これにバリデーションとかユーザーパーミッションのチェックとか加わるのですが、そこはたぶん DI/AOP を使って別で処理するので、Resource クラスはとてもシンプルに書くことができると思います。
+
+## Page リソースと App リソース
+
+さて実は、「リソース」には2種類あります。Page リソースと App リソースです。先ほど紹介したのは App リソースです。
+
+じゃあ Page リソースって何だ、というと、MVC でいうところのコントローラに概ね該当します。
+
+Page リソースの実装も App リソースと同じく、クラスを作って `onGet()`, `onPost()` などのメソッドを追加します。
+BEAR.Sunday の　Page リソースは、これらのメソッド内で、App リソースを呼び出し、組み立てるような役割を持ちます。
+
+````
+class View extends ResourceObject
+{
+    public function onGet($topicId=null)
+    {
+        if (! $id) {    // list
+            $this->page = $this->resource->get->uri('app://self/topic');
+        }
+        else {  // detail
+            $this->page = $this->resource->get->uri('app://self/topic')->withQuery(['toicId'=>$topicId]);
+        }
+        return $this;
+    }
+}
+````
+
+場合によっては、Page リソースの中で複数の App リソースを呼び出すこともあるでしょう。
+
+このように、BEAR.Sunday で作られたサイトにリクエストがあると、
+
+* そのURLを元に router が適切な Page リソースを呼び出す
+* router に呼び出された Page リソースが、App リソースを呼び出す
+* App リソースがDBにアクセスしたりしてページの構成要素を集めてくる。
+
+という順番に処理が行われます。
